@@ -10,9 +10,9 @@ public class Equipo{
     private int Goles_Recibidos;
     private int Amarillas;
     private int Rojas;
-    private int Estadistica_General;
-    private int Estadistica_Ataque;
-    private int Estadistica_Defensa;
+    private double Estadistica_General;
+    private double Estadistica_Ataque;
+    private double Estadistica_Defensa;
     Alineacion alineacion_elegida;
     private int Puntos_Liga;
     private int Dinero;
@@ -96,28 +96,45 @@ public class Equipo{
         Rojas = rojas;
     }
 
-    public int getEstadistica_General() {
-        return Estadistica_General;
-    }
+   
 
     public void setEstadistica_General(int estadistica_General) {
         Estadistica_General = estadistica_General;
     }
 
-    public int getEstadistica_Ataque() {
-        return Estadistica_Ataque;
+   
+
+    public void setEstadistica_General(double estadistica_General) {
+        Estadistica_General = estadistica_General;
+    }
+
+    public void setEstadistica_Ataque(double estadistica_Ataque) {
+        Estadistica_Ataque = estadistica_Ataque;
+    }
+
+    public void setEstadistica_Defensa(double estadistica_Defensa) {
+        Estadistica_Defensa = estadistica_Defensa;
     }
 
     public void setEstadistica_Ataque(int estadistica_Ataque) {
         Estadistica_Ataque = estadistica_Ataque;
     }
 
-    public int getEstadistica_Defensa() {
-        return Estadistica_Defensa;
-    }
-
+   
     public void setEstadistica_Defensa(int estadistica_Defensa) {
         Estadistica_Defensa = estadistica_Defensa;
+    }
+
+    public double getEstadistica_General() {
+        return Estadistica_General;
+    }
+
+    public double getEstadistica_Ataque() {
+        return Estadistica_Ataque;
+    }
+
+    public double getEstadistica_Defensa() {
+        return Estadistica_Defensa;
     }
 
     public int getPuntos_Liga() {
@@ -142,8 +159,7 @@ public class Equipo{
         return "Equipo [Nombre=" + Nombre + ", Goles_Marcados=" + Goles_Marcados + ", Goles_Recibidos="
                 + Goles_Recibidos + ", Amarillas=" + Amarillas + ", Rojas=" + Rojas + ", Estadistica_General="
                 + Estadistica_General + ", Estadistica_Ataque=" + Estadistica_Ataque + ", Estadistica_Defensa="
-                + Estadistica_Defensa + ", Puntos_Liga=" + Puntos_Liga + ", Dinero=" + Dinero + ", Jugadores="
-                + Jugadores + "]";
+                + Estadistica_Defensa + ", Puntos_Liga=" + Puntos_Liga + ", Dinero=" + Dinero + "]";
     }
     
         

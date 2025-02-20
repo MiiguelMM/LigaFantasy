@@ -3,7 +3,7 @@ package fantasy;
 public class LaLigaBDD {
     static{
         // BARCELONA CREACION
-    Equipo Barcelona = new Equipo("Barcelona", 0,0,0 );
+    Equipo Barcelona = new Equipo("Barcelona", 85,88,81 );
     Main.Equipos_Liga.add(Barcelona);
 
     Jugador terStegen = new Jugador("Marc-André ter Stegen", "Portero", 91, 70, 85, "Épico");
@@ -52,7 +52,7 @@ public class LaLigaBDD {
 
     //Real Madrid Creacion
 
-    Equipo Real_Madrid = new Equipo("Real Madrid", 0,0,0 );
+    Equipo Real_Madrid = new Equipo("Real Madrid", 86,90,85 );
     Main.Equipos_Liga.add(Real_Madrid);
 
     Jugador courtois = new Jugador("Thibaut Courtois", "Portero", 90, 10, 90, "Raro");
@@ -146,8 +146,9 @@ public class LaLigaBDD {
     AtleticoMadrid.AñadirJugador(correa);
     Main.Jugadores_Liga.add(correa);
     
-    //Getafe
-    Equipo Getafe = new Equipo("Getafe", 0,0,0);
+    //Getafe////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    Equipo Getafe = new Equipo("Getafe", 85,80,75);
     Main.Equipos_Liga.add(Getafe);
     
     Jugador davidSoria = new Jugador("David Soria", "Portero", 83, 75, 82, "Raro");

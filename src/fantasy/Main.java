@@ -15,7 +15,15 @@ public class Main {
             e.printStackTrace();
         }
         
-        System.out.println(Equipos_Liga);
-        System.out.println(Jugadores_Liga);
+    
+        Jornada jornada1 = new Jornada();
+        jornada1.CrearCalendario(Equipos_Liga);
+        System.out.println(jornada1);
+
+        Partido partido1 = new Partido();
+        partido1.SimularPartido(Equipos_Liga.get(3), Equipos_Liga.get(0));
+        System.out.println(Equipos_Liga.get(3));
+        System.out.println(Equipos_Liga.get(0));
+
     }
 }
