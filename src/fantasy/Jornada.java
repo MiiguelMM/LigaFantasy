@@ -17,41 +17,49 @@ public class Jornada {
     }
 
     public void CrearCalendario(List<Equipo> EquiposLiga) {
-        // Número de jornadas necesarias es igual al número de equipos menos 1
-        int Jornadas = EquiposLiga.size() - 1;  // El número correcto de jornadas (si tienes 4 equipos, necesitas 3 jornadas)
+        int Jornadas = EquiposLiga.size() - 1;  // El número de jornadas necesarias
         int Partidos = EquiposLiga.size() / 2;  // Número de partidos por jornada
-        boolean JornadaRepetida = false;
-        
-        // Limitamos el número máximo de jornadas a generar
+
+        // Lista para almacenar los partidos ya generados
+        List<String> partidosGenerados = new ArrayList<>();
+
+        // Generamos las jornadas
         int jornadasGeneradas = 0;
-    
-        // Generamos solo el número de jornadas necesarias
         while (jornadasGeneradas < Jornadas) { 
-            JornadaRepetida = false;  // Reiniciar la bandera para cada nueva jornada
             Jornada JornadaNueva = new Jornada();
             List<Equipo> EquiposCopia = new ArrayList<>(EquiposLiga);
-    
-            // Creamos los partidos de la jornada
+
+            // Creamos los partidos para la jornada
+            boolean jornadaRepetida = false;
             for (int k = 0; k < Partidos; k++) {
                 int random1 = (int) (Math.random() * EquiposCopia.size());
                 Equipo Equipo_Seleccionado1 = EquiposCopia.remove(random1);
-    
+
                 int random2 = (int) (Math.random() * EquiposCopia.size());
                 Equipo Equipo_Seleccionado2 = EquiposCopia.remove(random2);
-    
-                // Añadimos los partidos a la jornada
+
+                // Crear una representación del partido en el formato "Equipo1 vs Equipo2"
+                String partido = Equipo_Seleccionado1.getNombre() + " vs " + Equipo_Seleccionado2.getNombre();
+                String partidoInvertido = Equipo_Seleccionado2.getNombre() + " vs " + Equipo_Seleccionado1.getNombre();
+
+                // Verificamos si el partido ya fue generado (en cualquier orden)
+                if (partidosGenerados.contains(partido) || partidosGenerados.contains(partidoInvertido)) {
+                    jornadaRepetida = true;
+                    break;  // Si encontramos un partido repetido, rompemos el bucle y no añadimos esta jornada
+                }
+
+                // Si el partido no está repetido, lo añadimos a la lista de partidos generados
+                partidosGenerados.add(partido);
+
+                // Añadir los equipos al conjunto de equipos de la jornada
                 JornadaNueva.Equipos.add(Equipo_Seleccionado1);
                 JornadaNueva.Equipos.add(Equipo_Seleccionado2);
             }
-    
-            // Comprobamos si la jornada ya existe
-            JornadaRepetida = ComprobarJornada(Main.Jornadas_Creadas, JornadaNueva);
-    
-            // Si no se repite, agregamos la jornada
-            if (!JornadaRepetida) {
+
+            // Si la jornada no es repetida, la añadimos a las jornadas creadas
+            if (!jornadaRepetida) {
                 Main.Jornadas_Creadas.add(JornadaNueva);
-                jornadasGeneradas++;  // Aumentamos el contador de jornadas generadas
-                
+                jornadasGeneradas++;  // Incrementamos el contador de jornadas generadas
             }
         }
     }
@@ -60,26 +68,35 @@ public class Jornada {
     
     // Método para comprobar si la jornada ya existe en el calendario
     boolean ComprobarJornada(List<Jornada> Jornadas, Jornada JornadaNueva) {  
-        for (Jornada Jornada : Jornadas) {
+        for (Jornada Jornadass : Jornadas) {
             int m = 1; // Iniciamos la variable m
             
             // Recorremos la jornada existente (recuerda que m se incrementa de 2 en 2)
-            for (int i = 0; i < Jornada.Equipos.size(); i += 2) {
-                if (m >= Jornada.Equipos.size()) break; // Evitamos IndexOutOfBoundsException (se añade este control)
+            for (int i = 0; i < Jornadass.Equipos.size(); i += 2) {
+                if (m >= Jornadass.Equipos.size()) break; // Evitamos IndexOutOfBoundsException (se añade este control)
     
-                Equipo Equipo1 = Jornada.Equipos.get(i);
-                Equipo Equipo2 = Jornada.Equipos.get(m);
-    
-                // Comparamos si los equipos son iguales (mismo partido)
-                if (Equipo1.getNombre().equals(Equipo2.getNombre()) || Equipo2.getNombre().equals(Equipo1.getNombre())) {
-                    return true; // La jornada se repite (esto es lo que estaba en tu código original)
+                Equipo Equipo1 = Jornadass.Equipos.get(i);
+                String NombreEquipo1 = Equipo1.getNombre();
+                Equipo Equipo2 = Jornadass.Equipos.get(m);
+                String NombreEquipo2 = Equipo2.getNombre();
+                Equipo EquipoNuevo1 = JornadaNueva.Equipos.get(i);
+                String NombreEquipoNuevo1 = EquipoNuevo1.getNombre();
+                Equipo EquipoNuevo2 = JornadaNueva.Equipos.get(m);
+                String NombreEquipoNuevo2 = EquipoNuevo2.getNombre();
+                
+                // Comprobamos si el par de equipos de la jornada nueva es igual o invertido
+                if ((NombreEquipo1.equals(NombreEquipoNuevo1) && NombreEquipo2.equals(NombreEquipoNuevo2)) ||
+                    (NombreEquipo1.equals(NombreEquipoNuevo2) && NombreEquipo2.equals(NombreEquipoNuevo1))) {
+                    // Los equipos ya se enfrentaron en jornadas previas, incluyendo los partidos invertidos
+                    return true;  // La jornada se repite
                 }
     
-                m += 2;
+                m += 2; // Incrementamos m de 2 en 2
             }
         }
         return false; // No hay jornada repetida
     }
+    
     
     
 
