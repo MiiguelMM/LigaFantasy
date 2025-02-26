@@ -29,6 +29,13 @@ public class Main {
         jornada1.CrearCalendario(Equipos_Liga);
         jornada1.Jornada_Vuelta(Jornadas_Creadas);
         jornada1.imprimirCalendario(Jornadas_Creadas);
+        jornada1.SimularJornada(Jornadas_Creadas);
+        jornada1.SimularJornada(Jornadas_Creadas);
+        jornada1.SimularJornada(Jornadas_Creadas);
+        jornada1.SimularJornada(Jornadas_Creadas);
+        jornada1.SimularJornada(Jornadas_Creadas);
+        jornada1.SimularJornada(Jornadas_Creadas);
+        jornada1.SimularJornada(Jornadas_Creadas);
         
       
 

@@ -7,6 +7,8 @@ public class Jornada {
     List<Equipo> Equipos;
     List<Partido> Partidos_Creados;
     List<Jornada> Jornada_Creadas = new ArrayList<>();
+    private int jornadaActual = 0; 
+
     int Resultado_Local;
     int Resultado_Visitante;
 
@@ -84,6 +86,27 @@ public class Jornada {
             System.out.println(vuelta);
         }
     }
+    void SimularJornada(List<Jornada> jornadas) {
+        if (jornadaActual >= jornadas.size()) {
+            System.out.println("Todas las jornadas han sido simuladas.");
+            return;
+        }
+    
+        Jornada jornada = jornadas.get(jornadaActual);
+        Partido partido = new Partido();
+        System.out.println();
+    
+        System.out.println("===== Simulación de Jornada " + (jornadaActual + 1) + " =====");
+    
+        for (int i = 0; i < jornada.Equipos.size(); i += 2) {
+            Equipo equipoLocal = jornada.Equipos.get(i);
+            Equipo equipoVisitante = jornada.Equipos.get(i + 1);
+    
+            partido.SimularPartido(equipoLocal, equipoVisitante);
+        }
+    
+        jornadaActual++; // Avanzar a la siguiente jornada para la próxima vez que se llame al método
+    }
     
     void imprimirCalendario(List<Jornada> Jornadas_Creadas) {
         int i = 0;
@@ -121,5 +144,12 @@ public class Jornada {
         sb.append(", Resultado_Visitante=").append(Resultado_Visitante);
         sb.append('}');
         return sb.toString();
+    }
+    public int getJornadaActual() {
+        return jornadaActual;
+    }
+
+    public void setJornadaActual(int jornadaActual) {
+        this.jornadaActual = jornadaActual;
     }
 }
