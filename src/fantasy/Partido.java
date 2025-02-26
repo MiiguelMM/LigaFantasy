@@ -87,14 +87,14 @@ public class Partido {
         System.out.println(Equipo1.getNombre() + " Local " + ResultadoLocal + " - " + ResultadoVisitante + " " + Equipo2.getNombre() + " Visitante");
     }
     
-    // Método mejorado para calcular la probabilidad de marcar en una ocasión
+    // Metodo para calcular la probabilidad de marcar en una ocasion(Poisson)
     public double calcularProbabilidadGol(double ataqueEquipo, double defensaRival, double ataqueRival, double defensaEquipo) {
         double ataqueVsDefensa = ataqueEquipo / (defensaRival + 1);
         double ataqueRivalVsDefensa = ataqueRival / (defensaEquipo + 1);
         return Math.min(0.9, Math.max(0.1, ataqueVsDefensa / (1 + ataqueVsDefensa + ataqueRivalVsDefensa)));
     }
     
-    // Método para generar goles según la distribución de Poisson
+    // Metodo para generar goles segunn la distribución de Poisson
     public int generarGolesPoisson(double lambda) {
         Random random = new Random();
         double limite = Math.exp(-lambda);
@@ -109,7 +109,7 @@ public class Partido {
         return Math.max(0, goles - 1); // No permitir goles negativos
     }
     
-    // Método para aleatorizar el número de ocasiones dentro de un rango
+    // Método para randomizar las ocasiones
     public double randomizdor(double ocasiones) {
         Random random = new Random();
         double min = ocasiones * 0.85;

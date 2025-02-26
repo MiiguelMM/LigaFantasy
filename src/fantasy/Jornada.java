@@ -13,7 +13,6 @@ public class Jornada {
     Jornada(){
         this.Partidos_Creados = new ArrayList<Partido>();
         this.Equipos = new ArrayList<Equipo>();
-        
     }
 
     public void CrearCalendario(List<Equipo> EquiposLiga) {
@@ -59,46 +58,57 @@ public class Jornada {
             // Si la jornada no es repetida, la añadimos a las jornadas creadas
             if (!jornadaRepetida) {
                 Main.Jornadas_Creadas.add(JornadaNueva);
-                jornadasGeneradas++;  // Incrementamos el contador de jornadas generadas
+                jornadasGeneradas++;  
             }
         }
     }
-    
-    
-    
-    // Método para comprobar si la jornada ya existe en el calendario
-    boolean ComprobarJornada(List<Jornada> Jornadas, Jornada JornadaNueva) {  
-        for (Jornada Jornadass : Jornadas) {
-            int m = 1; // Iniciamos la variable m
-            
-            // Recorremos la jornada existente (recuerda que m se incrementa de 2 en 2)
-            for (int i = 0; i < Jornadass.Equipos.size(); i += 2) {
-                if (m >= Jornadass.Equipos.size()) break; // Evitamos IndexOutOfBoundsException (se añade este control)
-    
-                Equipo Equipo1 = Jornadass.Equipos.get(i);
-                String NombreEquipo1 = Equipo1.getNombre();
-                Equipo Equipo2 = Jornadass.Equipos.get(m);
-                String NombreEquipo2 = Equipo2.getNombre();
-                Equipo EquipoNuevo1 = JornadaNueva.Equipos.get(i);
-                String NombreEquipoNuevo1 = EquipoNuevo1.getNombre();
-                Equipo EquipoNuevo2 = JornadaNueva.Equipos.get(m);
-                String NombreEquipoNuevo2 = EquipoNuevo2.getNombre();
-                
-                // Comprobamos si el par de equipos de la jornada nueva es igual o invertido
-                if ((NombreEquipo1.equals(NombreEquipoNuevo1) && NombreEquipo2.equals(NombreEquipoNuevo2)) ||
-                    (NombreEquipo1.equals(NombreEquipoNuevo2) && NombreEquipo2.equals(NombreEquipoNuevo1))) {
-                    // Los equipos ya se enfrentaron en jornadas previas, incluyendo los partidos invertidos
-                    return true;  // La jornada se repite
+
+    // Método para hacer las jornadas vuelta
+    void Jornada_Vuelta(List<Jornada> JornadasIDA) {
+        // Para cada jornada de ida, crea una jornada de vuelta
+        for (Jornada jornada : new ArrayList<>(JornadasIDA)) {
+            Jornada vuelta = new Jornada();
+            // Recorre los partidos (pares de equipos) de la jornada
+            for (int i = 0; i < jornada.Equipos.size(); i += 2) {
+                // Aseguramos que existe un equipo en la posición siguiente
+                if (i + 1 < jornada.Equipos.size()){
+                    // Intercambiamos el orden: el visitante de ida se vuelve local y viceversa
+                    Equipo equipoLocal = jornada.Equipos.get(i + 1);
+                    Equipo equipoVisitante = jornada.Equipos.get(i);
+                    vuelta.Equipos.add(equipoLocal);
+                    vuelta.Equipos.add(equipoVisitante);
                 }
-    
-                m += 2; // Incrementamos m de 2 en 2
             }
+            // Agregamos la jornada de vuelta a la lista general
+            Main.Jornadas_Creadas.add(vuelta);
+            System.out.println(vuelta);
         }
-        return false; // No hay jornada repetida
     }
     
-    
-    
+    void imprimirCalendario(List<Jornada> Jornadas_Creadas) {
+        int i = 0;
+        int cambioVuelta = Jornadas_Creadas.size() / 2; // Calculo cuando empieza la vuelta para imprimir bien
+
+        for (Jornada jornada : Jornadas_Creadas) {
+            i++;
+            if (i <= cambioVuelta) {
+                System.out.println("Jornada " + i + " Ida");
+            } else {
+                System.out.println("Jornada " + i + " Vuelta");
+            }
+
+            int m = 1; // Te preguntaras, porque no utilizas simplemente k+1, porque me gusta mas la m y veo mejor la logica diferenciando el nombre
+            for (int k = 0; k < jornada.Equipos.size(); k += 2) {
+                if (m < jornada.Equipos.size()) {
+                    Equipo equipo1 = jornada.Equipos.get(k);
+                    Equipo equipo2 = jornada.Equipos.get(m);
+                    System.out.println(equipo1.getNombre() + " Local " + " vs " + equipo2.getNombre() + " Visitante ");
+                }
+                m += 2; 
+            }
+            System.out.println();
+        }
+    }
 
     @Override
     public String toString() {
@@ -112,6 +122,4 @@ public class Jornada {
         sb.append('}');
         return sb.toString();
     }
-   
-}           
-
+}
