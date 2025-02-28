@@ -9,133 +9,119 @@ public class Partido {
     private int Resultado_Local;
     private int Resultado_Visitante;
 
-    Partido(){}
+    Partido() {}
 
-    public int getResultado_Local() {
-        return Resultado_Local;
+    // Método para normalizar estadísticas entre 0.1 y 1.0
+    private double normalizar(double value) {
+        return 0.1 + (value / 100.0) * 0.9;
     }
 
-    //Simular Partido
+    
     public void SimularPartido(Equipo Equipo1, Equipo Equipo2) {
-        // Calcular ocasiones de gol para el equipo local
-        double OcasionesLocal = (Equipo1.getEstadistica_Ataque() - Equipo2.getEstadistica_Defensa()) / 2;
-        if (OcasionesLocal <= 0) {
-            OcasionesLocal = 5;
-        }
-        OcasionesLocal = randomizdor(OcasionesLocal);
-    
-        // Calcular goles del equipo local
-        double ProbabilidadGolLocal = calcularProbabilidadGol(Equipo1.getEstadistica_Ataque(), Equipo2.getEstadistica_Defensa(), Equipo2.getEstadistica_Ataque(), Equipo1.getEstadistica_Defensa());
-        double LambdaLocal = Math.min(OcasionesLocal * ProbabilidadGolLocal, 4.5);  // Evitar valores excesivos
-        int ResultadoLocal = generarGolesPoisson(LambdaLocal);
-        
-        //Sumar goles al equipo ESTADISTICA PARA VER EN LA CLASIFICACION
-        int Goles_Actuales_Equipo1 = Equipo1.getGoles_Marcados();
-        Equipo1.setGoles_Marcados(Goles_Actuales_Equipo1 + ResultadoLocal);
-        
-        //Sumar goles recibidos al otro EQUIPO ESTADISTICA PARA VER EN LA CLASIFICACION
-        int Goles_Recibidos_Equipo2 = Equipo2.getGoles_Recibidos();
-        Equipo2.setGoles_Recibidos(Goles_Recibidos_Equipo2 + ResultadoLocal);
+        // Normalizar estadísticas
+        double ataqueLocal = normalizar(Equipo1.getEstadistica_Ataque());
+        double defensaLocal = normalizar(Equipo1.getEstadistica_Defensa());
+        double ataqueVisitante = normalizar(Equipo2.getEstadistica_Ataque());
+        double defensaVisitante = normalizar(Equipo2.getEstadistica_Defensa());
 
-        // Calcular ocasiones de gol para el equipo visitante
-        double OcasionesVisitante = (Equipo2.getEstadistica_Ataque() - Equipo1.getEstadistica_Defensa()) / 2;
-        if (OcasionesVisitante <= 0) {
-            OcasionesVisitante = 5;
-        }
-        OcasionesVisitante = randomizdor(OcasionesVisitante);
-    
-        // Calcular goles del equipo visitante
-        double ProbabilidadGolVisitante = calcularProbabilidadGol(Equipo2.getEstadistica_Ataque(), Equipo1.getEstadistica_Defensa(), Equipo1.getEstadistica_Ataque(), Equipo2.getEstadistica_Defensa());
-        double LambdaVisitante = Math.min(OcasionesVisitante * ProbabilidadGolVisitante, 4.5);
+        // 1. Calcular ocasiones de gol para el equipo local
+        double OcasionesLocal = 8.0 + (ataqueLocal * 12.0) - (defensaVisitante * 10.0);
+        OcasionesLocal = Math.max(3.0, OcasionesLocal); // Mínimo 3 ocasiones
+        OcasionesLocal = randomizador(OcasionesLocal);
+        
+        // 2. Calcular goles del equipo local
+        double ProbabilidadGolLocal = calcularProbabilidadGol(Equipo1.getEstadistica_Ataque(), Equipo2.getEstadistica_Defensa());
+        double LambdaLocal = OcasionesLocal * ProbabilidadGolLocal;
+        int ResultadoLocal = generarGolesPoisson(LambdaLocal);
+
+        // 3. Calcular ocasiones de gol para el equipo visitante
+        double OcasionesVisitante = 8.0 + (ataqueVisitante * 12.0) - (defensaLocal * 10.0);
+        OcasionesVisitante = Math.max(3.0, OcasionesVisitante); // Mínimo 3 ocasiones
+        OcasionesVisitante = randomizador(OcasionesVisitante);
+        
+        // 4. Calcular goles del equipo visitante
+        double ProbabilidadGolVisitante = calcularProbabilidadGol(Equipo2.getEstadistica_Ataque(), Equipo1.getEstadistica_Defensa());
+        double LambdaVisitante = OcasionesVisitante * ProbabilidadGolVisitante;
         int ResultadoVisitante = generarGolesPoisson(LambdaVisitante);
 
-        // SUMAR PUNTOS Y DINERO AL EQUIPO QUE GANA PARA ESTADISTICA
-        if(ResultadoLocal>ResultadoVisitante){
-            int Puntos_Liga = Equipo1.getPuntos_Liga();
-            Equipo1.setPuntos_Liga(Puntos_Liga+3);
-            int Dinero_Liga = Equipo1.getDinero();
-            Equipo1.setDinero(Dinero_Liga+1000);
-        }
-        else if(ResultadoLocal==ResultadoVisitante){
-            int Puntos_Liga1 = Equipo1.getPuntos_Liga();
-            int Puntos_Liga2 = Equipo2.getPuntos_Liga();
-            Equipo1.setPuntos_Liga(Puntos_Liga1+1);
-            Equipo2.setPuntos_Liga(Puntos_Liga2+1);
-            int Dinero_Liga1 = Equipo1.getDinero();
-            int Dinero_Liga2 = Equipo2.getDinero();
-            Equipo1.setDinero(Dinero_Liga1+250);
-            Equipo2.setDinero(Dinero_Liga2+250);
-        }
-        else if (ResultadoLocal<ResultadoVisitante){
-            int Puntos_Liga = Equipo2.getPuntos_Liga();
-            Equipo2.setPuntos_Liga(Puntos_Liga+3);
-            int Dinero_Liga = Equipo2.getDinero();
-            Equipo2.setDinero(Dinero_Liga+1000);
-        }
+        // Actualizar estadísticas de los equipos
+        actualizarEstadisticas(Equipo1, Equipo2, ResultadoLocal, ResultadoVisitante);
 
-        // Sumar goles al equipo ESTADISTICA PARA VER EN LA CLASIFICACION
-        int Goles_Actuales_Equipo2 = Equipo2.getGoles_Marcados();
-        Equipo2.setGoles_Marcados(Goles_Actuales_Equipo2 + ResultadoVisitante);
-        //Sumar goles recibidos al otro EQUIPO ESTADISTICA PARA VER EN LA CLASIFICACION
-        int Goles_Recibidos_Equipo1 = Equipo1.getGoles_Recibidos();
-        Equipo1.setGoles_Recibidos(Goles_Recibidos_Equipo1 + ResultadoVisitante);
+        // Mostrar resultado
+        mostrarResultado(Equipo1, Equipo2, ResultadoLocal, ResultadoVisitante);
+    }
 
-        
-    
-        // Mostrar resultado del partido
-        System.out.println("\n===== RESULTADO DEL PARTIDO =====");
-        System.out.println(Equipo1.getNombre() + " Local " + ResultadoLocal + " - " + ResultadoVisitante + " " + Equipo2.getNombre() + " Visitante");
+    private double calcularProbabilidadGol(double ataque, double defensa) {
+        double ataqueNorm = normalizar(ataque);
+        double defensaNorm = normalizar(defensa);
+        return Math.min(0.7, Math.max(0.1, 0.1 + (0.6 * (ataqueNorm / (ataqueNorm + defensaNorm)))));
     }
-    
-    // Metodo para calcular la probabilidad de marcar en una ocasion(Poisson)
-    public double calcularProbabilidadGol(double ataqueEquipo, double defensaRival, double ataqueRival, double defensaEquipo) {
-        double ataqueVsDefensa = ataqueEquipo / (defensaRival + 1);
-        double ataqueRivalVsDefensa = ataqueRival / (defensaEquipo + 1);
-        return Math.min(0.9, Math.max(0.1, ataqueVsDefensa / (1 + ataqueVsDefensa + ataqueRivalVsDefensa)));
-    }
-    
-    // Metodo para generar goles segunn la distribución de Poisson
-    public int generarGolesPoisson(double lambda) {
+
+    private int generarGolesPoisson(double lambda) {
         Random random = new Random();
-        double limite = Math.exp(-lambda);
+        double L = Math.exp(-lambda);
+        int k = 0;
         double p = 1.0;
-        int goles = 0;
-    
-        while (p > limite) {
+
+        do {
+            k++;
             p *= random.nextDouble();
-            goles++;
-        }
-    
-        return Math.max(0, goles - 1); // No permitir goles negativos
+        } while (p > L);
+
+        return Math.max(0, k - 1);
     }
-    
-    // Método para randomizar las ocasiones
-    public double randomizdor(double ocasiones) {
+
+    private double randomizador(double valorBase) {
         Random random = new Random();
-        double min = ocasiones * 0.85;
-        double max = ocasiones * 1.15;
-        return min + (max - min) * random.nextDouble();
+        double variacion = 0.15 * valorBase; // 15% de variación
+        return Math.max(1.0, valorBase + (random.nextDouble() * 2 * variacion - variacion));
     }
 
+    private void actualizarEstadisticas(Equipo local, Equipo visitante, int golesLocal, int golesVisitante) {
+        // Actualizar goles
+        local.setGoles_Marcados(local.getGoles_Marcados() + golesLocal);
+        local.setGoles_Recibidos(local.getGoles_Recibidos() + golesVisitante);
+        visitante.setGoles_Marcados(visitante.getGoles_Marcados() + golesVisitante);
+        visitante.setGoles_Recibidos(visitante.getGoles_Recibidos() + golesLocal);
 
+        // Actualizar puntos y resultados
+        if (golesLocal > golesVisitante) {
+            local.setPuntos_Liga(local.getPuntos_Liga() + 3);
+            local.setPartidos_Ganados(local.getPartidos_Ganados() + 1);
+            visitante.setPartidos_Perdidos(visitante.getPartidos_Perdidos() + 1);
+            local.setDinero(local.getDinero() + 1000);
+        } else if (golesLocal < golesVisitante) {
+            visitante.setPuntos_Liga(visitante.getPuntos_Liga() + 3);
+            visitante.setPartidos_Ganados(visitante.getPartidos_Ganados() + 1);
+            local.setPartidos_Perdidos(local.getPartidos_Perdidos() + 1);
+            visitante.setDinero(visitante.getDinero() + 1000);
+        } else {
+            local.setPuntos_Liga(local.getPuntos_Liga() + 1);
+            visitante.setPuntos_Liga(visitante.getPuntos_Liga() + 1);
+            local.setPartidos_Empatados(local.getPartidos_Empatados() + 1);
+            visitante.setPartidos_Empatados(visitante.getPartidos_Empatados() + 1);
+            local.setDinero(local.getDinero() + 250);
+            visitante.setDinero(visitante.getDinero() + 250);
+        }
+    }
+
+    private void mostrarResultado(Equipo local, Equipo visitante, int golesLocal, int golesVisitante) {
+        System.out.println("\n----- Resultado Partido ------");
+        System.out.printf("%s %d - %d %s\n",
+                local.getNombre(), golesLocal,
+                golesVisitante, visitante.getNombre());
+        System.out.println("-----------------------------");
+    }
+
+    // Getters y Setters
+    public int getResultado_Local() { return Resultado_Local; }
+    public void setResultado_Local(int resultado_Local) { Resultado_Local = resultado_Local; }
+    public int getResultado_Visitante() { return Resultado_Visitante; }
+    public void setResultado_Visitante(int resultado_Visitante) { Resultado_Visitante = resultado_Visitante; }
 
     @Override
     public String toString() {
         return "Partido [Equipos=" + Equipos + ", Resultado_Local=" + Resultado_Local + ", Resultado_Visitante="
                 + Resultado_Visitante + "]";
     }
-
-    public void setResultado_Local(int resultado_Local) {
-        Resultado_Local = resultado_Local;
-    }
-
-    public int getResultado_Visitante() {
-        return Resultado_Visitante;
-    }
-
-    public void setResultado_Visitante(int resultado_Visitante) {
-        Resultado_Visitante = resultado_Visitante;
-    }
-
-
 }

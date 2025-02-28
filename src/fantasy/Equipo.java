@@ -2,6 +2,7 @@ package fantasy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 
 public class Equipo{
@@ -16,7 +17,12 @@ public class Equipo{
     Alineacion alineacion_elegida;
     private int Puntos_Liga;
     private int Dinero;
+    private int Partidos_Ganados;
+    private int Partidos_Empatados;
+    private int Partidos_Perdidos;
     List<Jugador> Jugadores;
+
+    public Equipo(){}
 
     public Equipo(String Nombre,int Estadistica_General,int Estadistica_Ataque,int Estadistica_Defensa) {
         this.Nombre = Nombre;
@@ -24,13 +30,81 @@ public class Equipo{
         this.Estadistica_Ataque = Estadistica_Ataque;
         this.Estadistica_Defensa = Estadistica_Defensa;
         this.Jugadores = new ArrayList<>();
+        this.Goles_Marcados=0;
+        this.Goles_Recibidos=0;
     }
 
-    // Void Crear Equipo y Falta hacer constructor
+    // Void Crear Equipo 
+    public void Crear_Equipo(){
+        Scanner n = new Scanner(System.in);
+        Equipo TuEquipo = new Equipo();
+        
+        if (Main.Equipos_Liga.size() < 20) {
+            System.out.println("Hola , Bienvenido a la liga de Futbol");
+            System.out.println("¿Cual es el nombre de tu equipo?");
+            String nombre = n.nextLine();
+            TuEquipo.setNombre(nombre);
+
+
+        }
+
+    }
+    void CalcularEstadisticas(Equipo TuEquipo){  //Calcula todas las estadisticas de TUEQUIPO
+
+        int General = 0;
+        int Media = 0;
+        int Defensa = 0;
+        int Ataque = 0;
+        int MediaA= 0;
+        int MediaD = 0;
+
+        for (Jugador jugadores : TuEquipo.Jugadores){
+
+            General = jugadores.getEstadistica_General();
+            Defensa = jugadores.getEstadistica_Defensa();
+            Ataque = jugadores.getEstadistica_Ataque();
+            
+            Media = General + Media;
+            MediaA = Ataque + MediaA;
+            MediaD = Defensa + MediaD;
+
+        }
+        Media = Media / TuEquipo.Jugadores.size();
+        TuEquipo.setEstadistica_General(Media);
+        MediaA = MediaA / TuEquipo.Jugadores.size();
+        TuEquipo.setEstadistica_Ataque(MediaA);
+        MediaD = MediaD / TuEquipo.Jugadores.size();
+        TuEquipo.setEstadistica_Defensa(MediaD); 
+
+    }
 
     void AñadirJugador(Jugador jugador_nuevo) {
         Jugadores.add(jugador_nuevo);
     }
+    public int getPartidos_Ganados() {
+        return Partidos_Ganados;
+    }
+
+    public void setPartidos_Ganados(int partidos_Ganados) {
+        Partidos_Ganados = partidos_Ganados;
+    }
+
+    public int getPartidos_Empatados() {
+        return Partidos_Empatados;
+    }
+
+    public void setPartidos_Empatados(int partidos_Empatados) {
+        Partidos_Empatados = partidos_Empatados;
+    }
+
+    public int getPartidos_Perdidos() {
+        return Partidos_Perdidos;
+    }
+
+    public void setPartidos_Perdidos(int partidos_Perdidos) {
+        Partidos_Perdidos = partidos_Perdidos;
+    }
+
     void QuitarJugador(Jugador jugador){
         Jugadores.remove(jugador);
     }
@@ -154,13 +228,8 @@ public class Equipo{
     }
     // TO STRING
 
-    @Override
-    public String toString() {
-        return "Equipo [Nombre=" + Nombre + ", Goles_Marcados=" + Goles_Marcados + ", Goles_Recibidos="
-                + Goles_Recibidos + ", Amarillas=" + Amarillas + ", Rojas=" + Rojas + ", Estadistica_General="
-                + Estadistica_General + ", Estadistica_Ataque=" + Estadistica_Ataque + ", Estadistica_Defensa="
-                + Estadistica_Defensa + ", Puntos_Liga=" + Puntos_Liga + ", Dinero=" + Dinero + "]";
-    }
+
+    
     
         
 }

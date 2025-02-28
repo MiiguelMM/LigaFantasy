@@ -17,75 +17,70 @@ public class Jornada {
         this.Equipos = new ArrayList<Equipo>();
     }
 
-    public void CrearCalendario(List<Equipo> EquiposLiga) {
-        int Jornadas = EquiposLiga.size() - 1;  // El número de jornadas necesarias
-        int Partidos = EquiposLiga.size() / 2;  // Número de partidos por jornada
-
-        // Lista para almacenar los partidos ya generados
-        List<String> partidosGenerados = new ArrayList<>();
-
-        // Generamos las jornadas
-        int jornadasGeneradas = 0;
-        while (jornadasGeneradas < Jornadas) { 
-            Jornada JornadaNueva = new Jornada();
-            List<Equipo> EquiposCopia = new ArrayList<>(EquiposLiga);
-
-            // Creamos los partidos para la jornada
-            boolean jornadaRepetida = false;
-            for (int k = 0; k < Partidos; k++) {
-                int random1 = (int) (Math.random() * EquiposCopia.size());
-                Equipo Equipo_Seleccionado1 = EquiposCopia.remove(random1);
-
-                int random2 = (int) (Math.random() * EquiposCopia.size());
-                Equipo Equipo_Seleccionado2 = EquiposCopia.remove(random2);
-
-                // Crear una representación del partido en el formato "Equipo1 vs Equipo2"
-                String partido = Equipo_Seleccionado1.getNombre() + " vs " + Equipo_Seleccionado2.getNombre();
-                String partidoInvertido = Equipo_Seleccionado2.getNombre() + " vs " + Equipo_Seleccionado1.getNombre();
-
-                // Verificamos si el partido ya fue generado (en cualquier orden)
-                if (partidosGenerados.contains(partido) || partidosGenerados.contains(partidoInvertido)) {
-                    jornadaRepetida = true;
-                    break;  // Si encontramos un partido repetido, rompemos el bucle y no añadimos esta jornada
-                }
-
-                // Si el partido no está repetido, lo añadimos a la lista de partidos generados
-                partidosGenerados.add(partido);
-
-                // Añadir los equipos al conjunto de equipos de la jornada
-                JornadaNueva.Equipos.add(Equipo_Seleccionado1);
-                JornadaNueva.Equipos.add(Equipo_Seleccionado2);
-            }
-
-            // Si la jornada no es repetida, la añadimos a las jornadas creadas
-            if (!jornadaRepetida) {
-                Main.Jornadas_Creadas.add(JornadaNueva);
-                jornadasGeneradas++;  
-            }
-        }
-    }
-
-    // Método para hacer las jornadas vuelta
-    void Jornada_Vuelta(List<Jornada> JornadasIDA) {
-        // Para cada jornada de ida, crea una jornada de vuelta
-        for (Jornada jornada : new ArrayList<>(JornadasIDA)) {
-            Jornada vuelta = new Jornada();
-            // Recorre los partidos (pares de equipos) de la jornada
-            for (int i = 0; i < jornada.Equipos.size(); i += 2) {
-                // Aseguramos que existe un equipo en la posición siguiente
-                if (i + 1 < jornada.Equipos.size()){
-                    // Intercambiamos el orden: el visitante de ida se vuelve local y viceversa
-                    Equipo equipoLocal = jornada.Equipos.get(i + 1);
-                    Equipo equipoVisitante = jornada.Equipos.get(i);
-                    vuelta.Equipos.add(equipoLocal);
-                    vuelta.Equipos.add(equipoVisitante);
+    public void crearCalendarioRoundRobinDoble(List<Equipo> equipos) {
+        int n = equipos.size();
+        
+        
+        
+        int numRondas = n - 1;
+        int partidosPorJornada = n / 2;
+        
+        // Lista para almacenar las jornadas de ida
+        List<Jornada> jornadasIda = new ArrayList<>();
+        // Copia de equipos para manejar la rotación
+        List<Equipo> equiposFijos = new ArrayList<>(equipos);
+        
+        // Generación de las jornadas de ida
+        for (int ronda = 0; ronda < numRondas; ronda++) {
+            Jornada jornada = new Jornada();
+            for (int i = 0; i < partidosPorJornada; i++) {
+                Equipo local = equiposFijos.get(i);
+                Equipo visitante = equiposFijos.get(n - 1 - i);
+                
+                // Se evitan partidos con el equipo "Descanso"
+                if (!local.getNombre().equals("Descanso") && !visitante.getNombre().equals("Descanso")) {
+                    // Se asume que en la jornada, la lista "Equipos" almacena los equipos en pares consecutivos
+                    jornada.Equipos.add(local);
+                    jornada.Equipos.add(visitante);
                 }
             }
-            // Agregamos la jornada de vuelta a la lista general
-            Main.Jornadas_Creadas.add(vuelta);
-            System.out.println(vuelta);
+            jornadasIda.add(jornada);
+            
+            // Rotación de equipos: el primer equipo permanece fijo y se rota el resto
+            List<Equipo> nuevosEquipos = new ArrayList<>();
+            nuevosEquipos.add(equiposFijos.get(0));
+            nuevosEquipos.add(equiposFijos.get(n - 1));
+            for (int i = 1; i < n - 1; i++) {
+                nuevosEquipos.add(equiposFijos.get(i));
+            }
+            equiposFijos = nuevosEquipos;
+        }
+        
+        // Generación de las jornadas de vuelta invirtiendo local y visitante de cada partido de ida
+        List<Jornada> jornadasVuelta = new ArrayList<>();
+        for (Jornada jornadaIda : jornadasIda) {
+            Jornada jornadaVuelta = new Jornada();
+            
+            for (int i = 0; i < jornadaIda.Equipos.size(); i += 2) {
+                Equipo local = jornadaIda.Equipos.get(i);
+                Equipo visitante = jornadaIda.Equipos.get(i + 1);
+                // Invertir el orden para la vuelta
+                jornadaVuelta.Equipos.add(visitante);
+                jornadaVuelta.Equipos.add(local);
+            }
+            jornadasVuelta.add(jornadaVuelta);
+        }
+        
+        // Se añade tanto la ida como la vuelta a la lista principal de jornadas utilizando add individualmente
+        for (Jornada jornada : jornadasIda) {
+            Main.Jornadas_Creadas.add(jornada);
+        }
+        for (Jornada jornada : jornadasVuelta) {
+            Main.Jornadas_Creadas.add(jornada);
         }
     }
+    
+
     void SimularJornada(List<Jornada> jornadas) {
         if (jornadaActual >= jornadas.size()) {
             System.out.println("Todas las jornadas han sido simuladas.");
