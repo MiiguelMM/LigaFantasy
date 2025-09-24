@@ -7,7 +7,7 @@ public class Jornada {
     List<Equipo> Equipos;
     List<Partido> Partidos_Creados;
     List<Jornada> Jornada_Creadas = new ArrayList<>();
-    private int jornadaActual = 0; 
+    private static int jornadaActual = 0; 
 
     int Resultado_Local;
     int Resultado_Visitante;
@@ -82,8 +82,14 @@ public class Jornada {
     
 
     void SimularJornada(List<Jornada> jornadas) {
+        // Definición de códigos ANSI para colores (asegúrate de usar una terminal compatible con ANSI)
+        final String RESET = "\u001B[0m";
+        final String CYAN = "\u001B[36m";
+        final String WHITE = "\u001B[37m";
+        final String RED = "\u001B[31m";
+    
         if (jornadaActual >= jornadas.size()) {
-            System.out.println("Todas las jornadas han sido simuladas.");
+            System.out.println(RED + " Todas las jornadas han sido simuladas. " + RESET);
             return;
         }
     
@@ -91,43 +97,112 @@ public class Jornada {
         Partido partido = new Partido();
         System.out.println();
     
-        System.out.println("===== Simulación de Jornada " + (jornadaActual + 1) + " =====");
+        // Encabezado mejorado
+        System.out.println(CYAN + "╔════════════════════════════════════════════════╗" + RESET);
+        System.out.printf(CYAN + "║" + WHITE + "        SIMULACIÓN DE JORNADA %-2d           " + CYAN + "     ║%n", jornadaActual + 1);
+        System.out.println(CYAN + "╠════════════════════════════════════════════════╣" + RESET);
+
     
         for (int i = 0; i < jornada.Equipos.size(); i += 2) {
             Equipo equipoLocal = jornada.Equipos.get(i);
             Equipo equipoVisitante = jornada.Equipos.get(i + 1);
     
+            // Simulación del partido (los goles se calculan dentro de SimularPartido)
             partido.SimularPartido(equipoLocal, equipoVisitante);
+    
         }
     
-        jornadaActual++; // Avanzar a la siguiente jornada para la próxima vez que se llame al método
+        System.out.println(CYAN + "╚════════════════════════════════════════════════╝" + RESET);
+        
+        jornadaActual++; // Avanzar a la siguiente jornada
     }
     
+    
     void imprimirCalendario(List<Jornada> Jornadas_Creadas) {
+        
+        final String RESET = "\u001B[0m";
+        final String BLUE = "\u001B[34m";
+        final String BRIGHT_WHITE = "\u001B[97m";
+        final String YELLOW = "\u001B[33m";
+        final String GREEN = "\u001B[32m";
+        final String RED = "\u001B[31m"; 
+    
         int i = 0;
-        int cambioVuelta = Jornadas_Creadas.size() / 2; // Calculo cuando empieza la vuelta para imprimir bien
-
+        int cambioVuelta = Jornadas_Creadas.size() / 2; 
+    
         for (Jornada jornada : Jornadas_Creadas) {
             i++;
-            if (i <= cambioVuelta) {
-                System.out.println("Jornada " + i + " Ida");
-            } else {
-                System.out.println("Jornada " + i + " Vuelta");
-            }
-
-            int m = 1; // Te preguntaras, porque no utilizas simplemente k+1, porque me gusta mas la m y veo mejor la logica diferenciando el nombre
+            
+            String tipoJornada = (i <= cambioVuelta) ? GREEN + "Ida" + RESET : RED + "Vuelta" + RESET;
+            System.out.println(BLUE + "══════════════════════════════════════════" + RESET);
+            System.out.println(BRIGHT_WHITE + "              Jornada " + i + " - " + tipoJornada + RESET);
+            System.out.println(BLUE + "══════════════════════════════════════════" + RESET);
+    
+            int m = 1; 
             for (int k = 0; k < jornada.Equipos.size(); k += 2) {
                 if (m < jornada.Equipos.size()) {
                     Equipo equipo1 = jornada.Equipos.get(k);
                     Equipo equipo2 = jornada.Equipos.get(m);
-                    System.out.println(equipo1.getNombre() + " Local " + " vs " + equipo2.getNombre() + " Visitante ");
+                    System.out.printf(YELLOW + " %-20s (Local)  vs  %-20s (Visitante) %n" + RESET, 
+                                      equipo1.getNombre(), equipo2.getNombre());
+                    System.out.println(BLUE + "------------------------------------------" + RESET);
                 }
-                m += 2; 
+                m += 2;
             }
             System.out.println();
         }
     }
-
+    
+    void ImprimirClasificacion(List<Equipo> equiposLiga) {
+        // Definición de códigos ANSI para colores (usa una terminal compatible con ANSI)
+        final String RESET = "\u001B[0m";
+        final String BLUE = "\u001B[34m";
+        final String BRIGHT_WHITE = "\u001B[97m";
+        final String YELLOW = "\u001B[33m";
+        final String GREEN = "\u001B[32m";
+        
+        // Hacer una copia de la lista de equipos para no modificar la lista original
+        List<Equipo> equiposCopia = new ArrayList<>(equiposLiga);
+    
+        // Ordenamos la copia de la lista por puntos (de mayor a menor)
+        for (int i = 0; i < equiposCopia.size() - 1; i++) {
+            for (int j = 0; j < equiposCopia.size() - i - 1; j++) {
+                if (equiposCopia.get(j).getPuntos_Liga() < equiposCopia.get(j + 1).getPuntos_Liga()) {
+                    Equipo temp = equiposCopia.get(j);
+                    equiposCopia.set(j, equiposCopia.get(j + 1));
+                    equiposCopia.set(j + 1, temp);
+                }
+            }
+        }
+    
+        // Encabezado de la tabla con colores
+        System.out.println(BLUE + "=============================================" + RESET);
+        System.out.println(BRIGHT_WHITE + "             CLASIFICACIÓN LIGA              " + RESET);
+        System.out.println(BLUE + "=============================================" + RESET);
+        System.out.printf(YELLOW + "%-4s %-20s %-4s %-3s %-3s %-8s %-3s %-3s%n" + RESET, 
+                          "Pos", "Equipo", "Pts", "GM", "GR", "Dinero", "PG", "PE");
+        System.out.println(BLUE + "=============================================" + RESET);
+    
+        // Imprimir cada equipo con formato y color en los datos
+        int posicion = 1;
+        for (Equipo equipo : equiposCopia) {
+            System.out.printf(GREEN + "%-4d %-20s %-4d %-3d %-3d $%-7d %-3d %-3d%n" + RESET,
+                              posicion,
+                              equipo.getNombre(),
+                              equipo.getPuntos_Liga(),
+                              equipo.getGoles_Marcados(),
+                              equipo.getGoles_Recibidos(),
+                              equipo.getDinero(),
+                              equipo.getPartidos_Ganados(),
+                              equipo.getPartidos_Empatados());
+            posicion++;
+        }
+    
+        System.out.println(BLUE + "=============================================" + RESET);
+    }
+    
+    
+    
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

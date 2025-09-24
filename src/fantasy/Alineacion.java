@@ -2,6 +2,7 @@ package fantasy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Alineacion {
     List<Jugador> Jugadores_Equipo = new ArrayList<>();
@@ -18,46 +19,98 @@ public class Alineacion {
     List<Jugador> Por =new ArrayList<>();
     
     Alineacion(){}
-
-    //Delantero
-
-    void AñadirJugador_DC(Jugador jugador){
-        if(DC.size()<1){
-        DC.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
+    void eleccion(List<Jugador> Jugadores, String posicion) {
+        Scanner n = new Scanner(System.in);
+        Equipo e = new Equipo();
+        e.VerJugadores(Jugadores);  // Mostrar jugadores disponibles en esa posición
+        
+        System.out.println("Elige el número del jugador por el que quieres cambiar al anterior");
+        int opcion = n.nextInt();
+    
+        
+        if (opcion < 1 || opcion > Jugadores.size()) {
+            System.out.println("Opción inválida. Por favor, elige un número entre 1 y " + Jugadores.size());
+        } else {
+            Jugador elegido = Jugadores.get(opcion - 1);
+            Equipo TuEquipo = Main.Equipos_Liga.get(19);  // Asume que TuEquipo es el último de la lista
+            
+            switch (posicion) {
+                case "Delantero Centro":
+                    TuEquipo.alineacion_elegida.AñadirJugador_DC(elegido);
+                    break;
+                case "Extremo Izquierdo":
+                    TuEquipo.alineacion_elegida.AñadirJugador_EI(elegido);
+                    break;
+                case "Extremo Derecho":
+                    TuEquipo.alineacion_elegida.AñadirJugador_ED(elegido);
+                    break;
+                case "Medio Centro Ofensivo":
+                    TuEquipo.alineacion_elegida.AñadirJugador_MCO(elegido);
+                    break;
+                case "Medio Centro Izquierdo":
+                    TuEquipo.alineacion_elegida.AñadirJugador_MCI(elegido);
+                    break;
+                case "Medio Centro Defensivo":
+                    TuEquipo.alineacion_elegida.AñadirJugador_MCD(elegido);
+                    break;
+                case "Lateral Izquierdo":
+                    TuEquipo.alineacion_elegida.AñadirJugador_Li(elegido);
+                    break;
+                case "Lateral Derecho":
+                    TuEquipo.alineacion_elegida.AñadirJugador_LD(elegido);
+                    break;
+                case "Defensa Central 1":
+                    TuEquipo.alineacion_elegida.AñadirJugador_DFC_1(elegido);
+                    break;
+                case "Defensa Central 2":
+                    TuEquipo.alineacion_elegida.AñadirJugador_DFC_2(elegido);
+                    break;
+                case "Portero":
+                    TuEquipo.alineacion_elegida.AñadirJugador_Por(elegido);
+                    break;
+                default:
+                    System.out.println("Error: Posición incorrecta");
+                    break;
+            }
         }
     }
-    void QuitarJugador_DC(){
-        if(DC.size()>0){
-            DC.remove(DC.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
+    
+    //Delantero
+    void AñadirJugador(String posicion) {
+        
+         List <Jugador> Jugadores_Temporales = new ArrayList<>();
+         Equipo TuEquipo = Main.Equipos_Liga.get(19);
+         List <Jugador> Jugadores_Temporales2 = new ArrayList<>(TuEquipo.Jugadores);
+         for (Jugador jugadores : Jugadores_Temporales2){
+            if(jugadores.getPosicion().equals(posicion)){
+                Jugadores_Temporales.add(jugadores);
+            }
+
         }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
+        if (Jugadores_Temporales.isEmpty()) {
+            System.out.println("No hay jugadores disponibles para la posición: " + posicion);
+        } else {
+           
+            eleccion(Jugadores_Temporales, posicion);
         }
+    
+
+    }
+
+    void AñadirJugador_DC(Jugador jugador){
+        this.DC.clear();
+        this.DC.add(jugador);
     }
 
 
     //Extremo Izquierdo
 
     void AñadirJugador_EI(Jugador jugador){
-        if(EI.size()<1){
-            DC.add(jugador);
-            }
-            else{
-                System.out.println("Ya hay un jugador en esta posicion");
-            }
+        this.EI.clear();
+        this.EI.add(jugador);
+           
         }
-    void QuitarJugador_EI(){
-        if(EI.size()>0){
-            EI.remove(EI.size()-1);
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+    
 
 
 
@@ -65,182 +118,84 @@ public class Alineacion {
     //Extremo derecho
 
     void AñadirJugador_ED(Jugador jugador){
-        if(ED.size()<1){
-        ED.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
-    }
-    void QuitarJugador_ED(){
-        if(ED.size()>0){
-            ED.remove(ED.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
+        this.ED.clear();
+        this.ED.add(jugador);
+        
     }
 
     //MedioCentroOfensivo MCO
 
     void AñadirJugador_MCO(Jugador jugador){
-        if(MCO.size()<1){
-        MCO.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.MCO.clear();
+        this.MCO.add(jugador);
+        
     }
-    void QuitarJugador_MCO(){
-        if(MCO.size()>0){
-            MCO.remove(MCO.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+    
 
     // Medio centro Izquiero MCI
 
     void AñadirJugador_MCI(Jugador jugador){
-        if(MCI.size()<1){
-        MCI.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.MCI.clear();
+        this.MCI.add(jugador);
+        
     }
-    void QuitarJugador_MCI(){
-        if(MCI.size()>0){
-            MCI.remove(MCI.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+   
 
     //Medio centro Derecho MCD
 
     void AñadirJugador_MCD(Jugador jugador){
-        if(MCD.size()<1){
-        MCD.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.MCD.clear();
+        this.MCD.add(jugador);
+        
+        
     }
-    void QuitarJugador_MCD(){
-        if(MCD.size()>0){
-            MCD.remove(MCD.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+  
 
     //Lateral Izquierdo LI
 
     void AñadirJugador_Li(Jugador jugador){
-        if(Li.size()<1){
-        Li.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.Li.clear();
+        this.Li.add(jugador);
+        
     }
-    void QuitarJugador_Li(){
-        if(Li.size()>0){
-            Li.remove(Li.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+   
 
     //Lateral Derecho LD
 
     void AñadirJugador_LD(Jugador jugador){
-        if(LD.size()<1){
-        LD.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.LD.clear();
+        this.LD.add(jugador);
+      
+       
     }
-    void QuitarJugador_LD(){
-        if(LD.size()>0){
-            LD.remove(LD.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+   
 
     //Defensa central 1 DFC_1
 
     void AñadirJugador_DFC_1(Jugador jugador){
-        if(DFC_1.size()<1){
-        DFC_1.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.DFC_1.clear();
+        this.DFC_1.add(jugador);
+        
+        
     }
-    void QuitarJugador_DFC_1(){
-        if(DFC_1.size()>0){
-            DFC_1.remove(DFC_1.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
-
+    
     //Defensa central 2 DFC_2
 
     void AñadirJugador_DFC_2(Jugador jugador){
-        if(DFC_2.size()<1){
-        DFC_2.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.DFC_2.clear();
+        this.DFC_2.add(jugador);
+        
     }
-    void QuitarJugador_DFC_2(){
-        if(DFC_2.size()>0){
-            DFC_2.remove(DFC_2.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+    
     
     //Portero 
 
     void AñadirJugador_Por(Jugador jugador){
-        if(Por.size()<1){
-        Por.add(jugador);
-        }
-        else{
-            System.out.println("Ya hay un jugador en esta posicion");
-        }
+        this.Por.clear();
+        this.Por.add(jugador);
+        
     }
-    void QuitarJugador_Por(){
-        if(Por.size()>0){
-            Por.remove(Por.size()-1);
-            System.out.println("Jugador eliminado, de esta posicion");
-        }
-        else{
-            System.out.println("No hay jugadores en esta posicion");
-        }
-    }
+    
 
 }
 

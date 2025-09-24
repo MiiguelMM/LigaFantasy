@@ -3,13 +3,37 @@ package fantasy;
 
 public class LaLigaBDD {
     static{
+        Jugador falcaoo = new Jugador("Radamel Falcao", "Delantero Centro", 84, 86, 72, "Legendario");
+        Main.Jugadores_Liga.add(falcaoo);
+        Jugador garciaa = new Jugador("Álvaro García", "Extremo Izquierdo", 85, 84, 74, "Épico");
+        Main.Jugadores_Liga.add(garciaa);
+        Jugador raphinhaa = new Jugador("Raphinha", "Extremo Derecho", 87, 88, 80, "Épico");
+        Main.Jugadores_Liga.add(raphinhaa);
+        Jugador palazonn = new Jugador("Isi Palazón", "Mediocentro Ofensivo", 86, 85, 78, "Legendario");
+        Main.Jugadores_Liga.add(palazonn);
+        Jugador ruizz = new Jugador("Sergio Ruiz", "Mediocentro", 82, 76, 80, "Raro");
+        Main.Jugadores_Liga.add(ruizz);
+        Jugador dormerr = new Jugador("Iddrisu Baba", "Centrocampista Defensivo", 82, 70, 83, "Raro");
+        Main.Jugadores_Liga.add(dormerr);
+        Jugador baldee = new Jugador("Alejandro Balde", "Lateral Izquierdo", 85, 75, 86, "Épico");
+        Main.Jugadores_Liga.add(baldee);
+        Jugador maffeeo = new Jugador("Pablo Maffeo", "Lateral Derecho", 82, 72, 83, "Raro");
+        Main.Jugadores_Liga.add(maffeeo);
+        Jugador railloo = new Jugador("Antonio Raíllo", "Central Derecho", 84, 55, 85, "Épico");
+        Main.Jugadores_Liga.add(railloo);
+        Jugador torrentee = new Jugador("Raúl Torrente", "Central Derecho", 82, 55, 83, "Raro");
+        Main.Jugadores_Liga.add(torrentee);
+        Jugador bono = new Jugador("Yassine Bounou", "Portero", 86, 35, 87, "Épico");
+        Main.Jugadores_Liga.add(bono);
+
+
         // CREACIÓN DEL EQUIPO
-Equipo Mallorca = new Equipo("RCD Mallorca", 79, 78, 80);
+Equipo Mallorca = new Equipo("RCD Mallorca", 75, 75, 75);
 Main.Equipos_Liga.add(Mallorca);
 
 // JUGADORES (11)
 // Portero
-Jugador rajkovic = new Jugador("Predrag Rajković", "Portero", 85, 30, 86, "Legendario");
+Jugador rajkovic = new Jugador("Predrag Rajković", "Portero", 78, 30, 78, "Común");
 Mallorca.AñadirJugador(rajkovic);
 Main.Jugadores_Liga.add(rajkovic);
 
@@ -426,9 +450,9 @@ Main.Equipos_Liga.add(Sevilla);
 
 // JUGADORES (11)
 // Portero
-Jugador bono = new Jugador("Yassine Bounou", "Portero", 86, 35, 87, "Épico");
-Sevilla.AñadirJugador(bono);
-Main.Jugadores_Liga.add(bono);
+Jugador bonoo = new Jugador("Yassine Bounou", "Portero", 86, 35, 87, "Épico");
+Sevilla.AñadirJugador(bonoo);
+Main.Jugadores_Liga.add(bonoo);
 
 // Defensas
 Jugador navas = new Jugador("Jesús Navas", "Lateral Derecho", 84, 72, 85, "Legendario");

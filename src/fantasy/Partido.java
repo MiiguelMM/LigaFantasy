@@ -73,7 +73,7 @@ public class Partido {
 
     private double randomizador(double valorBase) {
         Random random = new Random();
-        double variacion = 0.15 * valorBase; // 15% de variación
+        double variacion = 0.15 * valorBase;
         return Math.max(1.0, valorBase + (random.nextDouble() * 2 * variacion - variacion));
     }
 
@@ -105,14 +105,18 @@ public class Partido {
         }
     }
 
-    private void mostrarResultado(Equipo local, Equipo visitante, int golesLocal, int golesVisitante) {
-        System.out.println("\n----- Resultado Partido ------");
-        System.out.printf("%s %d - %d %s\n",
-                local.getNombre(), golesLocal,
-                golesVisitante, visitante.getNombre());
-        System.out.println("-----------------------------");
+    void mostrarResultado(Equipo local, Equipo visitante, int golesLocal, int golesVisitante) {
+        final String RESET = "\u001B[0m";
+        final String CYAN = "\u001B[36m";
+        final String YELLOW = "\u001B[33m";
+    
+        System.out.println(CYAN + "╔══════════════════════════════════════════════╗" + RESET);
+        System.out.println(CYAN + "║" + YELLOW + "            RESULTADO DEL PARTIDO             " + CYAN + "║" + RESET);
+        System.out.println(CYAN + "╠══════════════════════════════════════════════╣" + RESET);
+        System.out.printf(YELLOW + "║ Local: %-15s │ Goles: %-2d           %n", local.getNombre(), golesLocal);
+        System.out.printf(YELLOW + "║ Visitante: %-12s│ Goles: %-2d        %n", visitante.getNombre(), golesVisitante);
+        System.out.println(CYAN + "╚══════════════════════════════════════════════╝" + RESET);
     }
-
     // Getters y Setters
     public int getResultado_Local() { return Resultado_Local; }
     public void setResultado_Local(int resultado_Local) { Resultado_Local = resultado_Local; }
